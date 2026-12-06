@@ -3,6 +3,13 @@
 Garmin Instinct 3 Solar watches show Armenian text in phone notifications as `?`, because none
 of their fonts has Armenian letters. This adds them, so notifications show `Բարև, ինչպե՞ս ես`.
 
+<p align="center">
+  <img src="docs/armenian-notification.png" alt="An Armenian message in a notification on an Instinct 3 Solar" width="320">
+</p>
+<p align="center"><sub>A notification rendered with the Armenian letters this tool installs (the same pixels as on the watch).</sub></p>
+
+The letters next to Garmin's own Latin, enlarged 4×:
+
 ![Armenian drawn in the watch's 13 px and 16 px fonts next to Garmin's own Latin letters, enlarged 4×](docs/armenian-preview.png)
 
 Tested on an Instinct 3 Solar 45mm (`006-B4585-00`, software 15.19) from macOS. Nothing here
