@@ -124,6 +124,12 @@ Only the Instinct 3 Solar is tested. Other monochrome Garmin watches with the sa
 fonts may work with their own part list (`INSTINCT_3_SOLAR_PARTS` in
 `builder/garmin_fonts/armenian.py`). Reports are welcome.
 
+## Support
+
+This tool is free and open source. If it brought Armenian back to your watch, you can say thanks
+with a coffee: [ko-fi.com/gerasghulyan](https://ko-fi.com/gerasghulyan). A ⭐ on GitHub helps
+others find it too.
+
 ## Licence and credits
 
 - MIT licence ([LICENSE](LICENSE)).
