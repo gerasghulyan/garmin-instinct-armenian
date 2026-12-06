@@ -1,0 +1,411 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Georgian for Garmin font registry",
+  "description": "Garmin stock font packs that get Georgian glyphs, the font the glyphs come from, the watch models each pack was verified on, and the support list: every watch model the project knows of.",
+  "type": "object",
+  "required": ["georgian_font", "hosts", "packs", "stock", "watches", "reasons"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "georgian_font": {
+      "description": "The TrueType font the Georgian glyphs are rendered from, its license, and the rasterizer environment the pinned Georgian builds come from.",
+      "type": "object",
+      "required": ["name", "url", "sha256", "license", "rasterizer"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "$ref": "#/$defs/text" },
+        "url": { "$ref": "#/$defs/https_url" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "license": {
+          "type": "object",
+          "required": ["name", "url", "sha256"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "$ref": "#/$defs/text" },
+            "url": { "$ref": "#/$defs/https_url" },
+            "sha256": { "$ref": "#/$defs/sha256" }
+          }
+        },
+        "rasterizer": {
+          "description": "The libraries that draw Georgian, as the pinned builds were made with them (nix develop): the same inputs give other bytes with another FreeType, layout engine (Pillow without raqm lays glyphs out differently) or fontTools. Builds elsewhere are marked unpinned.",
+          "type": "object",
+          "required": ["pillow", "freetype2", "raqm", "fonttools"],
+          "additionalProperties": false,
+          "properties": {
+            "pillow": { "$ref": "#/$defs/text" },
+            "freetype2": { "$ref": "#/$defs/text" },
+            "raqm": { "$ref": "#/$defs/text" },
+            "fonttools": { "$ref": "#/$defs/text" }
+          }
+        }
+      }
+    },
+    "hosts": {
+      "description": "Host families: the kinds of Garmin font Georgian is added to, each with the letters its Georgian is sized by and a marker for test builds.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/host" }
+    },
+    "packs": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/pack" }
+    },
+    "stock": {
+      "description": "Other Garmin stock bitmap fonts the toolkit knows, pinned by SHA-256 for experiments and the codec's round-trip tests. They are never built into the app's fonts; a font family moves into packs only after a watch confirms it.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/stock_part" }
+    },
+    "watches": {
+      "description": "The support list: every watch model the project knows of, with its GitHub issues and, for a model known not to work, why. A model's status on a connected watch (tested, expected, unsupported, unknown) is derived from this, the packs' tested entries and install settings, and the fonts the watch lists.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/watch" }
+    },
+    "reasons": {
+      "description": "Why models don't work, by id, for the support list's unsupported entries; every one is used.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/reason" }
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1 },
+    "https_url": { "type": "string", "pattern": "^https://[^\\s]+$" },
+    "sha256": {
+      "description": "SHA-256 of the file, 64 lowercase hex digits.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "earlier_georgian": {
+      "description": "Georgian builds of this part that earlier releases installed (the beta test marks), so a newer build recognizes them as its own: inspect reports them as georgian_beta, and install and restore replace them.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["build", "sha256", "bytes"],
+        "additionalProperties": false,
+        "properties": {
+          "build": {
+            "description": "The release that installed it (0.3.0-beta.2).",
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.]+)?$"
+          },
+          "sha256": { "$ref": "#/$defs/sha256" },
+          "bytes": { "description": "The file's size.", "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "part_number": {
+      "description": "A Garmin part number, such as 006-D9035-03.",
+      "type": "string",
+      "pattern": "^[0-9]{3}-[A-Z][0-9]{4}-[0-9]{2}$"
+    },
+    "host_id": {
+      "description": "A host family's id: lowercase words joined by hyphens.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "letters": {
+      "description": "Letters measured to size Georgian, as one string.",
+      "type": "string",
+      "minLength": 1
+    },
+    "host": {
+      "description": "A host family: Garmin fonts of one script and kind that Georgian is added to the same way.",
+      "type": "object",
+      "required": ["id", "kind", "script", "size_like"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/host_id" },
+        "kind": { "enum": ["bitmap", "truetype"] },
+        "script": {
+          "description": "The script the host's fonts are for, e.g. Thai.",
+          "$ref": "#/$defs/text"
+        },
+        "size_like": {
+          "description": "What Georgian is sized by. bitmap: Mkhedruli x-height matches the median height of x_height in each font's own bitmaps, ties broken by Mtavruli against capitals. truetype: Mkhedruli x-height matches the median top of x_height, when the font has those letters; otherwise Noto's own proportions to the em.",
+          "type": "object",
+          "required": ["x_height"],
+          "additionalProperties": false,
+          "properties": {
+            "x_height": { "$ref": "#/$defs/letters" },
+            "capitals": { "$ref": "#/$defs/letters" }
+          }
+        },
+        "marker": {
+          "description": "A test build's activation marker in the host's own script: glyph is drawn with drawn_as's tile, so a photo shows the build is active even where Georgian isn't taken from it.",
+          "type": "object",
+          "required": ["glyph", "drawn_as"],
+          "additionalProperties": false,
+          "properties": {
+            "glyph": { "type": "string", "minLength": 1, "maxLength": 1 },
+            "drawn_as": { "type": "string", "minLength": 1, "maxLength": 1 }
+          }
+        },
+        "confirmed_by": {
+          "description": "Observations, by id in fonts/fallback-models.json's evidence, of a watch drawing Georgian from this family's fonts outside any pack's tested entries (a lab test). A pack is installable only when its family has a tested pack or this.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }
+        }
+      },
+      "if": { "properties": { "kind": { "const": "bitmap" } } },
+      "then": { "properties": { "size_like": { "required": ["x_height", "capitals"] } } }
+    },
+    "stock_part": {
+      "description": "A Garmin stock bitmap font outside the packs: a .fnt file on Garmin's download server, pinned.",
+      "type": "object",
+      "required": ["part", "name", "size_px", "weight", "host", "version", "url", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "part": { "$ref": "#/$defs/part_number" },
+        "name": {
+          "description": "Garmin's product name for this part, as its update catalog shows it.",
+          "$ref": "#/$defs/text"
+        },
+        "size_px": {
+          "description": "Nominal pixel size, from the product name.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 255
+        },
+        "weight": {
+          "description": "The weight Georgian is drawn at in it: 500 for Medium, 700 for Bold.",
+          "$ref": "#/$defs/weight"
+        },
+        "host": {
+          "description": "The id of its host family in hosts, a bitmap one.",
+          "$ref": "#/$defs/host_id"
+        },
+        "version": {
+          "description": "Garmin's release version of the file, as in its footer (2.10).",
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]{2}$"
+        },
+        "url": {
+          "description": "The official download URL from Garmin's update catalog.",
+          "type": "string",
+          "pattern": "^https://download\\.garmin\\.com/[^\\s]+\\.fnt$"
+        },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "pack": {
+      "description": "One stock font family: a bitmap pack in all the sizes Garmin publishes it in, or a TrueType family in its weights.",
+      "type": "object",
+      "required": ["id", "name", "kind", "host", "weight", "parts", "tested"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Stable identifier: lowercase words joined by hyphens.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "name": {
+          "description": "Garmin's product name for the pack, as its update catalog shows it.",
+          "$ref": "#/$defs/text"
+        },
+        "kind": {
+          "description": "bitmap: Garmin's 2-bit .fnt fonts, staged on the watch as <part>.tmp. truetype: Garmin's masked TrueType .bin fonts, which the watch keeps as GARMIN/ExtData/<part>.bin.",
+          "enum": ["bitmap", "truetype"]
+        },
+        "host": {
+          "description": "The id of the pack's host family in hosts, of the same kind.",
+          "$ref": "#/$defs/host_id"
+        },
+        "weight": {
+          "description": "The weight the pack's stock glyphs are drawn at; Georgian is drawn at it too.",
+          "$ref": "#/$defs/weight"
+        },
+        "install": {
+          "description": "Whether builds install this pack's Georgian: true (default) or false, restore-only. A restore-only pack is still restored and its Georgian builds still recognized. Pre-release builds install exactly what stable builds do: a font family no watch has confirmed is not installed by any build.",
+          "type": "boolean"
+        },
+        "parts": {
+          "type": "array",
+          "minItems": 1
+        },
+        "tested": {
+          "description": "Watches on which the Georgian build was installed and rendered Georgian.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/tested" }
+        }
+      },
+      "if": { "properties": { "kind": { "const": "truetype" } }, "required": ["kind"] },
+      "then": { "properties": { "parts": { "items": { "$ref": "#/$defs/truetype_part" } } } },
+      "else": { "properties": { "parts": { "items": { "$ref": "#/$defs/part" } } } }
+    },
+    "part": {
+      "description": "One size of a bitmap pack: a stock .fnt file on Garmin's download server.",
+      "type": "object",
+      "required": ["part", "size_px", "version", "url", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "part": { "$ref": "#/$defs/part_number" },
+        "size_px": {
+          "description": "Nominal pixel size, about the height of the part's capitals. Georgian is sized by measuring the stock glyphs, not by this value.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 255
+        },
+        "version": {
+          "description": "Garmin's release version of the file, as in its footer (2.10).",
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]{2}$"
+        },
+        "url": {
+          "description": "The official download URL from Garmin's update catalog.",
+          "type": "string",
+          "pattern": "^https://download\\.garmin\\.com/[^\\s]+\\.fnt$"
+        },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "earlier_georgian": { "$ref": "#/$defs/earlier_georgian" },
+        "weight": {
+          "description": "The weight this part's stock glyphs are drawn at, where it differs from the pack's.",
+          "$ref": "#/$defs/weight"
+        }
+      }
+    },
+    "truetype_part": {
+      "description": "One font of a TrueType pack: a stock masked TrueType .bin file on Garmin's download server.",
+      "type": "object",
+      "required": ["part", "version", "url", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "part": { "$ref": "#/$defs/part_number" },
+        "version": {
+          "description": "Garmin's release version of the file, as its update catalog and the watch's GarminDevice.xml list it (2.00).",
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]{2}$"
+        },
+        "url": {
+          "description": "The official download URL from Garmin's update catalog.",
+          "type": "string",
+          "pattern": "^https://download\\.garmin\\.com/[^\\s]+\\.bin$"
+        },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "earlier_georgian": { "$ref": "#/$defs/earlier_georgian" },
+        "weight": {
+          "description": "The weight this font's stock glyphs are drawn at, where it differs from the pack's.",
+          "$ref": "#/$defs/weight"
+        }
+      }
+    },
+    "issue": {
+      "description": "A GitHub issue number in lubaretsi/georgian-for-garmin.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "software": {
+      "description": "A watch software version, Model/SoftwareVersion with two decimals (19.05).",
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]{2}$"
+    },
+    "id": {
+      "description": "An identifier: lowercase words joined by underscores.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+    },
+    "reason": {
+      "description": "Why a model doesn't work, in each language of the app.",
+      "type": "object",
+      "required": ["id", "en", "ka"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "en": { "$ref": "#/$defs/text" },
+        "ka": { "$ref": "#/$defs/text" }
+      }
+    },
+    "watch": {
+      "description": "A watch model in the support list.",
+      "type": "object",
+      "required": ["model", "model_part", "issues"],
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "description": "The model's name for people, as the README's watch table shows it (Venu 2; fenix 7 Pro Solar, Pro Sapphire Solar for two descriptions of one part number).",
+          "$ref": "#/$defs/text"
+        },
+        "model_part": {
+          "description": "The watch's own part number (GarminDevice.xml Model/PartNumber); unique in the list.",
+          "$ref": "#/$defs/part_number"
+        },
+        "issues": {
+          "description": "GitHub issues about this model, the main one first: the one its owners follow for updates, where duplicates are closed into.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/issue" }
+        },
+        "unsupported": {
+          "description": "The model is known not to work. A report from it adds information only on a software version not listed here.",
+          "type": "object",
+          "required": ["software", "reason"],
+          "additionalProperties": false,
+          "properties": {
+            "software": {
+              "description": "Software versions it was reported on.",
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/software" }
+            },
+            "reason": {
+              "description": "Why: the id of an entry in reasons.",
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        "prediction": {
+          "description": "Not tested: Garmin's own data says the model has a font this project adds Georgian to. Only high-confidence predictions; never on a model with tested entries or one marked unsupported. A connected watch is still judged by the fonts it lists.",
+          "type": "object",
+          "required": ["family", "confidence", "basis", "source"],
+          "additionalProperties": false,
+          "properties": {
+            "family": {
+              "description": "The font host it is predicted to have: noto_truetype (Noto Sans Armenian TrueType, as on the Forerunner 165), bitmap_armenian (bitmap Armenian, as on the fenix 7 Pro) or bitmap_korean (Garmin's Korean bitmap fonts, 006-D8945, which carried Georgian on the maintainer's Venu 2).",
+              "enum": ["noto_truetype", "bitmap_armenian", "bitmap_korean"]
+            },
+            "confidence": { "const": "high" },
+            "basis": {
+              "description": "Why, in a sentence; says so when the model name is a Connect IQ device page's name for several parts.",
+              "$ref": "#/$defs/text"
+            },
+            "source": {
+              "description": "The Connect IQ device reference page that lists the font, \"firmware family of <model>\" naming a tested model in the list, the GitHub issue whose watch report declares the font, or \"a watch report emailed to the maintainer\".",
+              "type": "string",
+              "pattern": "^(https://developer\\.garmin\\.com/connect-iq/[^\\s]+|firmware family of .+|https://github\\.com/lubaretsi/georgian-for-garmin/issues/[0-9]+|a watch report emailed to the maintainer)$"
+            }
+          }
+        }
+      }
+    },
+    "weight": {
+      "description": "A Noto Sans Georgian weight, as a value on its wght axis: 400 Regular, 700 Bold.",
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 900
+    },
+    "tested": {
+      "type": "object",
+      "required": ["model_part", "software", "parts"],
+      "additionalProperties": false,
+      "properties": {
+        "model_part": {
+          "description": "The watch's own part number (GarminDevice.xml Model/PartNumber); the model must be in watches.",
+          "$ref": "#/$defs/part_number"
+        },
+        "software": {
+          "description": "The watch's software version during the test (19.05).",
+          "$ref": "#/$defs/software"
+        },
+        "parts": {
+          "description": "Parts of this pack seen rendering Georgian on that watch.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/part_number" }
+        }
+      }
+    }
+  }
+}

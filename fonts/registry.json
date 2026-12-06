@@ -1,0 +1,1335 @@
+{
+  "$schema": "./registry.schema.json",
+  "georgian_font": {
+    "name": "Noto Sans Georgian 2.005 variable font (Google Fonts v44)",
+    "url": "https://fonts.gstatic.com/s/notosansgeorgian/v44/PlIgFke5O6RzLfvNNVSitxkr76PRHBCiaf5GGPq86g.ttf",
+    "sha256": "fbc282fa1995b77383a66ea3131e2dfee5fc03233a279ce36edc84b2e801c80e",
+    "license": {
+      "name": "SIL Open Font License 1.1 (google/fonts at the commit that added Noto Sans Georgian 2.005)",
+      "url": "https://raw.githubusercontent.com/google/fonts/07eb586093156484de83c97a3a565f8b1e757af2/ofl/notosansgeorgian/OFL.txt",
+      "sha256": "8c02263c5d73d40544f9ed91e30c4e947407057a3cc430d7b786189aeceff6df"
+    },
+    "rasterizer": {"pillow": "12.3.0", "freetype2": "2.14.3", "raqm": "0.10.5", "fonttools": "4.63.0"}
+  },
+  "hosts": [
+    {
+      "id": "armenian",
+      "kind": "bitmap",
+      "script": "Armenian",
+      "size_like": {"x_height": "աոսռւ", "capitals": "ԱԲԳԴԵԶԷԸԹԺԻԼԽԾԿՀՁՂՃՄՅՆՇՈՉՊՋՌՍՎՏՐՑՒՓՔՕՖ"},
+      "marker": {"glyph": "Հ", "drawn_as": "Ա"}
+    },
+    {
+      "id": "thai",
+      "kind": "bitmap",
+      "script": "Thai",
+      "size_like": {"x_height": "กขคงจฉชซดตถทธนบผพภมยรลวสหอฮ", "capitals": "0"},
+      "marker": {"glyph": "ก", "drawn_as": "ข"}
+    },
+    {
+      "id": "japanese",
+      "kind": "bitmap",
+      "script": "Japanese",
+      "size_like": {"x_height": "acemnorsuvwxz", "capitals": "ABCDEFGHIJKLMNOPRSTUVWXYZ"},
+      "marker": {"glyph": "あ", "drawn_as": "い"}
+    },
+    {
+      "id": "korean",
+      "kind": "bitmap",
+      "script": "Korean",
+      "size_like": {"x_height": "acemnorsuvwxz", "capitals": "ABCDEFGHIJKLMNOPRSTUVWXYZ"},
+      "marker": {"glyph": "가", "drawn_as": "나"},
+      "confirmed_by": ["venu-2-korean-host", "venu-2-compressed-korean"]
+    },
+    {
+      "id": "chinese",
+      "kind": "bitmap",
+      "script": "Chinese",
+      "size_like": {"x_height": "acemnorsuvwxz", "capitals": "ABCDEFGHIJKLMNOPRSTUVWXYZ"},
+      "marker": {"glyph": "中", "drawn_as": "国"}
+    },
+    {
+      "id": "noto-armenian-truetype",
+      "kind": "truetype",
+      "script": "Armenian",
+      "size_like": {"x_height": "oces"},
+      "marker": {"glyph": "Հ", "drawn_as": "Ա"}
+    },
+    {
+      "id": "noto-hebrew-truetype",
+      "kind": "truetype",
+      "script": "Hebrew",
+      "size_like": {"x_height": "oces"},
+      "marker": {"glyph": "א", "drawn_as": "ב"}
+    },
+    {
+      "id": "swiss-721-hebrew-truetype",
+      "kind": "truetype",
+      "script": "Hebrew",
+      "size_like": {"x_height": "oces"},
+      "marker": {"glyph": "א", "drawn_as": "ב"}
+    }
+  ],
+  "packs": [
+    {
+      "id": "armenian-noto-sans-regular",
+      "name": "Armenian Font, NotoSans Regular",
+      "kind": "bitmap",
+      "host": "armenian",
+      "weight": 400,
+      "parts": [
+        {
+          "part": "006-D9035-00",
+          "size_px": 19,
+          "version": "2.10",
+          "url": "https://download.garmin.com/gsup/006-D9035-00/2.10/full/rel/dce935c5-0290-4034-8c80-cd7209f02a7c/006-D9035-00.fnt",
+          "sha256": "1fc5221a0c3d33b599696cde7e33d224eae04f8c3b669acd30e827c0ec6c11c1",
+          "earlier_georgian": [
+            {"build": "0.3.0-beta.2", "sha256": "a1e07ccdfed48cc45f240d1bd0dd5731eb73f1efadc52ecb97a939f459d0c398", "bytes": 20889}
+          ]
+        },
+        {
+          "part": "006-D9035-01",
+          "size_px": 21,
+          "version": "2.10",
+          "url": "https://download.garmin.com/gsup/006-D9035-01/2.10/full/rel/67325442-1a85-4c5d-84b9-96a01cb825b7/006-D9035-01.fnt",
+          "sha256": "575b132a8f241c42604cfa9e7809ec8f3a51b0b6e32800c37ac24d404c707ddf",
+          "earlier_georgian": [
+            {"build": "0.3.0-beta.2", "sha256": "241c87933c28da0cce7e4789a5722b8ccab799fbc7601af08a89c5834f8aa27d", "bytes": 23101}
+          ]
+        },
+        {
+          "part": "006-D9035-02",
+          "size_px": 24,
+          "version": "2.10",
+          "url": "https://download.garmin.com/gsup/006-D9035-02/2.10/full/rel/3c0cffa0-0a57-44b1-809d-fb28b09fd0cd/006-D9035-02.fnt",
+          "sha256": "c991505c121c7bf7fc803790c1c838b1288a33a9d2a3147f0c59168a938015eb",
+          "earlier_georgian": [
+            {"build": "0.3.0-beta.2", "sha256": "10666ceb4ecf2056351b251ed2cd4ea91370584c947233109ddcb5532f33125e", "bytes": 28341}
+          ]
+        },
+        {
+          "part": "006-D9035-03",
+          "size_px": 27,
+          "version": "2.10",
+          "url": "https://download.garmin.com/gsup/006-D9035-03/2.10/full/rel/04d51b36-9d5f-4273-8195-b263a069931f/006-D9035-03.fnt",
+          "sha256": "bb61a1a45c90f7526444ce58356691c43314899e290b33232acbf5b0ed79ea1d",
+          "earlier_georgian": [
+            {"build": "0.3.0-beta.2", "sha256": "896df0af51df95a72622afab1cec11fa30fc34ef4ca8c55d601b3ac941c4f38d", "bytes": 35638}
+          ]
+        },
+        {
+          "part": "006-D9035-04",
+          "size_px": 31,
+          "version": "2.10",
+          "url": "https://download.garmin.com/gsup/006-D9035-04/2.10/full/rel/3ab8292f-8c9c-435e-9406-980de0320426/006-D9035-04.fnt",
+          "sha256": "5cc7fa6d5b7a538eed25581e65abc6e3fad09ccdeab026097b8aed643b336837",
+          "earlier_georgian": [
+            {"build": "0.3.0-beta.2", "sha256": "a9d7599f1f701e4dd79e6a4d5b7214c9a7a93330243adae779c3ddd40dd7d747", "bytes": 48004}
+          ]
+        }
+      ],
+      "tested": [
+        {
+          "model_part": "006-B3703-00",
+          "software": "19.05",
+          "parts": ["006-D9035-01", "006-D9035-02", "006-D9035-03", "006-D9035-04"]
+        },
+        {
+          "model_part": "006-B4135-00",
+          "software": "27.18",
+          "parts": ["006-D9035-00"]
+        },
+        {
+          "model_part": "006-B3851-00",
+          "software": "19.05",
+          "parts": ["006-D9035-01", "006-D9035-02", "006-D9035-03", "006-D9035-04"]
+        },
+        {
+          "model_part": "006-B4375-00",
+          "software": "26.09",
+          "parts": ["006-D9035-00"]
+        },
+        {
+          "model_part": "006-B3992-00",
+          "software": "29.52",
+          "parts": ["006-D9035-00"]
+        }
+      ]
+    },
+    {
+      "id": "armenian-noto-sans-armenian-regular",
+      "name": "Armenian Font, NotoSans Armenian Regular",
+      "kind": "bitmap",
+      "host": "armenian",
+      "weight": 400,
+      "parts": [
+        {
+          "part": "006-D9035-10",
+          "size_px": 11,
+          "version": "2.00",
+          "url": "https://download.garmin.com/gsup/006-D9035-10/2.00/full/rel/626f23c5-0e70-4c41-9291-76d56a7e9cef/006-D9035-10.fnt",
+          "sha256": "d084c29e76081a64beb5ddfcd2fbc47eeb2e0894daf164c157db0c19aec5ad85",
+          "earlier_georgian": [
+            {"build": "0.3.0-beta.2", "sha256": "ce4ff7cdd6c80e44b8ca4b9a2ac8756a483e4edba1fac2ed7d5aeee5a5c791a1", "bytes": 7421}
+          ]
+        },
+        {
+          "part": "006-D9035-18",
+          "size_px": 12,
+          "version": "2.00",
+          "url": "https://download.garmin.com/gsup/006-D9035-18/2.00/full/rel/6e080f19-8abd-4499-a2f5-8278dd9bdfa3/006-D9035-18.fnt",
+          "sha256": "bb3acc1741e36e3967c2de3adf8bb1cf31f452345842dd55992818417e2354eb",
+          "earlier_georgian": [
+            {"build": "0.3.0-beta.2", "sha256": "4b977f66a68ed0ea0891b9962ea941c0380f42077770e31b533fb68b995a1165", "bytes": 9687}
+          ]
+        },
+        {
+          "part": "006-D9035-19",
+          "size_px": 15,
+          "version": "2.00",
+          "url": "https://download.garmin.com/gsup/006-D9035-19/2.00/full/rel/80391c0b-a56c-4d72-9ede-0865e9d2c4e4/006-D9035-19.fnt",
+          "sha256": "ed6385a0c94ecbd2e786cc846d3d663995265a1cb5fd429f4e1ecab52ae19bb7",
+          "earlier_georgian": [
+            {"build": "0.3.0-beta.2", "sha256": "1e33d277c0d154a69c861c7488a12c4abef040fbad2e836edc5004ca2e7ea63f", "bytes": 14038}
+          ]
+        },
+        {
+          "part": "006-D9035-20",
+          "size_px": 17,
+          "version": "2.00",
+          "url": "https://download.garmin.com/gsup/006-D9035-20/2.00/full/rel/14b81a94-8556-4269-853b-f625545e18cd/006-D9035-20.fnt",
+          "sha256": "e7ed238b982951c51fdb409bb8dcb7f691d4058af394760d1b04eb98568c13ef",
+          "earlier_georgian": [
+            {"build": "0.3.0-beta.2", "sha256": "0613dbc247f64b6d44055ddee43c71c8741df5e6a4384ce08ce1cde4a1894a98", "bytes": 18259}
+          ]
+        },
+        {
+          "part": "006-D9035-11",
+          "size_px": 25,
+          "version": "2.00",
+          "url": "https://download.garmin.com/gsup/006-D9035-11/2.00/full/rel/cee74cd9-60db-4b06-9912-9acd42c800fb/006-D9035-11.fnt",
+          "sha256": "13baa23f54103c05ff67ec6f1bd41e242f65ca09fda215f4eef89e788a3b4f99",
+          "earlier_georgian": [
+            {"build": "0.3.0-beta.2", "sha256": "65cee6a9c8e85f36bc5b196b3744102e5066f975a9ef36b77c741d9f45d728bc", "bytes": 32603}
+          ]
+        },
+        {
+          "part": "006-D9035-12",
+          "size_px": 28,
+          "version": "2.00",
+          "url": "https://download.garmin.com/gsup/006-D9035-12/2.00/full/rel/c0741c92-d2d1-4e11-a435-7e35db936bfd/006-D9035-12.fnt",
+          "sha256": "2805b1273b64c48102f2fb5ca41b39a0dde934afdadea326d9a545529b6d3090",
+          "earlier_georgian": [
+            {"build": "0.3.0-beta.2", "sha256": "4899a7a92359ebbaaf069ea0a60e9d2d9fc137ff0ea0fa1a0e5e002e7908af3d", "bytes": 38183}
+          ]
+        },
+        {
+          "part": "006-D9035-13",
+          "size_px": 32,
+          "version": "2.00",
+          "url": "https://download.garmin.com/gsup/006-D9035-13/2.00/full/rel/65fb711c-73ce-4dd7-8c07-28d9a27a3070/006-D9035-13.fnt",
+          "sha256": "fc73a5193292ef9d1b28d0376aa9f437f87ff39621ff7e67fd4533706f54a98f",
+          "earlier_georgian": [
+            {"build": "0.3.0-beta.2", "sha256": "8332205dd6394de2c36b27d9cd5c69c732524dbaadcdd0477b47549e8dc69339", "bytes": 49407}
+          ]
+        },
+        {
+          "part": "006-D9035-14",
+          "size_px": 37,
+          "version": "2.00",
+          "url": "https://download.garmin.com/gsup/006-D9035-14/2.00/full/rel/abefcc6b-ae70-49bd-952c-6804db8aab83/006-D9035-14.fnt",
+          "sha256": "726d5931f434557a6ac3fdda3b2962c17796aaef4ff7dd8b0358dcc8cf0e5bd9",
+          "earlier_georgian": [
+            {"build": "0.3.0-beta.2", "sha256": "4a2b5ed2e2571d8d5ae1fd24c9de58df5a4b1e767ff1e2ebafc893d74fbdea7f", "bytes": 68563}
+          ]
+        }
+      ],
+      "tested": [
+        {
+          "model_part": "006-B3992-00",
+          "software": "29.52",
+          "parts": ["006-D9035-18"]
+        },
+        {
+          "model_part": "006-B4314-00",
+          "software": "27.18",
+          "parts": ["006-D9035-12", "006-D9035-13", "006-D9035-14"]
+        }
+      ]
+    },
+    {
+      "id": "armenian-noto-sans-armenian-bold",
+      "name": "Armenian Font, NotoSans Armenian Bold",
+      "kind": "bitmap",
+      "host": "armenian",
+      "weight": 700,
+      "parts": [
+        {
+          "part": "006-D9035-05",
+          "size_px": 13,
+          "weight": 400,
+          "version": "2.00",
+          "url": "https://download.garmin.com/gsup/006-D9035-05/2.00/full/rel/53ce0c90-9b0d-4193-b4b7-e240a9dde8a5/006-D9035-05.fnt",
+          "sha256": "523a17971a6b1fad4a1eb6dc75199037671dcfe91db01ccda88d44f0c6507dca",
+          "earlier_georgian": [
+            {"build": "0.3.0-beta.2", "sha256": "be3e66e9bbe14389a7ab7c87784ad7685d67df6be81f5426ee7569dabbc425b9", "bytes": 9687}
+          ]
+        },
+        {
+          "part": "006-D9035-17",
+          "size_px": 15,
+          "version": "2.00",
+          "url": "https://download.garmin.com/gsup/006-D9035-17/2.00/full/rel/9ab41de6-34bb-49a0-9195-160033b6b1a6/006-D9035-17.fnt",
+          "sha256": "8265e0387d10bfc15ebba8aed73b567204567353a008059d62f0d3ade4f7ee91",
+          "earlier_georgian": [
+            {"build": "0.3.0-beta.2", "sha256": "c492b8eb2a488e00460403adba97121ad18d03d464d6511a8c12552cf3586208", "bytes": 13331}
+          ]
+        },
+        {
+          "part": "006-D9035-06",
+          "size_px": 18,
+          "weight": 400,
+          "version": "2.00",
+          "url": "https://download.garmin.com/gsup/006-D9035-06/2.00/full/rel/fe7e8336-de44-4724-afcc-2451d9206b7a/006-D9035-06.fnt",
+          "sha256": "43f247264a9706cddc414daa816bc8111a2699705200291154955919542ab3e9",
+          "earlier_georgian": [
+            {"build": "0.3.0-beta.2", "sha256": "c3c7d93e7cc7c458b50505617c23232f825a07be5192aebeb1824247f8df830d", "bytes": 18259}
+          ]
+        },
+        {
+          "part": "006-D9035-07",
+          "size_px": 20,
+          "weight": 400,
+          "version": "2.00",
+          "url": "https://download.garmin.com/gsup/006-D9035-07/2.00/full/rel/82d746ad-6eca-421c-96f0-eb947d222b0c/006-D9035-07.fnt",
+          "sha256": "6f2b1d767bf241fc781e32ddfa363d37e08248f9c0dc06cc972827c602b987c5",
+          "earlier_georgian": [
+            {"build": "0.3.0-beta.2", "sha256": "8b9e53c439828725c9aec4d81198487634d1a373b138b748b856665897ceca11", "bytes": 22186}
+          ]
+        },
+        {
+          "part": "006-D9035-21",
+          "size_px": 21,
+          "version": "2.00",
+          "url": "https://download.garmin.com/gsup/006-D9035-21/2.00/full/rel/b6ebe100-e825-4973-a8e6-9d1115b73aab/006-D9035-21.fnt",
+          "sha256": "fdac380e8357f3a198d5fde452ac15eddb830ac3c324479b7c7b15a022178631",
+          "earlier_georgian": [
+            {"build": "0.3.0-beta.2", "sha256": "52507f39a683ea7160cd28cebe4a4c24f2f5f9a9c08cb2f7e3d6272705aa63f1", "bytes": 27821}
+          ]
+        },
+        {
+          "part": "006-D9035-08",
+          "size_px": 24,
+          "weight": 400,
+          "version": "2.00",
+          "url": "https://download.garmin.com/gsup/006-D9035-08/2.00/full/rel/99fb3951-b3a6-4f8e-86ea-4acebedcd94b/006-D9035-08.fnt",
+          "sha256": "c15705ea2b7661d3c443e84e58a50bf1f35094b913e204d399dea37700781617",
+          "earlier_georgian": [
+            {"build": "0.3.0-beta.2", "sha256": "a76f5189a3bc4cf7f156cf863fd370a853f705b0eda32e6ea206233a0ffa856e", "bytes": 31403}
+          ]
+        },
+        {
+          "part": "006-D9035-09",
+          "size_px": 25,
+          "weight": 400,
+          "version": "2.00",
+          "url": "https://download.garmin.com/gsup/006-D9035-09/2.00/full/rel/92d8515c-9c9c-4d69-853d-18d4436cf636/006-D9035-09.fnt",
+          "sha256": "aeb6ad4c7b5a5cb8854aef49a26b3563b7a30b41ec3df8f55e36fcd409cc37be",
+          "earlier_georgian": [
+            {"build": "0.3.0-beta.2", "sha256": "5164eec0949d81186d0bd72547eda8be78a66c06180683527b5bedff62384a6f", "bytes": 36343}
+          ]
+        }
+      ],
+      "tested": [
+        {
+          "model_part": "006-B4135-00",
+          "software": "27.18",
+          "parts": ["006-D9035-05", "006-D9035-06", "006-D9035-07", "006-D9035-09"]
+        },
+        {
+          "model_part": "006-B4375-00",
+          "software": "26.09",
+          "parts": ["006-D9035-05", "006-D9035-06", "006-D9035-07", "006-D9035-08"]
+        },
+        {
+          "model_part": "006-B3992-00",
+          "software": "29.52",
+          "parts": ["006-D9035-05", "006-D9035-06", "006-D9035-07", "006-D9035-08", "006-D9035-09", "006-D9035-17"]
+        },
+        {
+          "model_part": "006-B4314-00",
+          "software": "27.18",
+          "parts": ["006-D9035-09"]
+        }
+      ]
+    },
+    {
+      "id": "armenian-noto-sans-armenian-truetype",
+      "name": "NotoSansArmenian, Armenian",
+      "kind": "truetype",
+      "host": "noto-armenian-truetype",
+      "weight": 400,
+      "parts": [
+        {
+          "part": "006-D9971-09",
+          "version": "2.00",
+          "url": "https://download.garmin.com/gsup/006-D9971-09/2.00/full/rel/d1b2b842-111b-468a-89c8-9e383d08a8b5/006-D9971-09.bin",
+          "sha256": "d0fc554c34d84cc06528707709cc2954c0ae7db2e91880b56b19b12148a7b4b9",
+          "earlier_georgian": [
+            {"build": "0.3.0-beta.1", "sha256": "26cf9fcc77680145f06230831d5d9a4a32afd65bc386e9f2db71c38251cd8abd", "bytes": 41108},
+            {"build": "0.3.0-beta.2", "sha256": "fe92f237ce3c2999d49f418668a3ec9a02b67dd9382ca982a1a87d06a0acf646", "bytes": 41120}
+          ]
+        },
+        {
+          "part": "006-D9971-08",
+          "weight": 700,
+          "version": "2.00",
+          "url": "https://download.garmin.com/gsup/006-D9971-08/2.00/full/rel/83b98811-1234-47e1-bb67-ed6b73cf5edc/006-D9971-08.bin",
+          "sha256": "cceb455deff08eb65bd0fef07c0d817d4a399fd563979373e59c6d1c7032f6cb",
+          "earlier_georgian": [
+            {"build": "0.3.0-beta.1", "sha256": "d9c050799fee0813279da0270af3dcd768c8c85156cd7462d82107053ae8d823", "bytes": 41080},
+            {"build": "0.3.0-beta.2", "sha256": "b4e8567e88ca3ffb8fdd8147bc7edb512ea336a1f2a13aea1e3052b3d80f1ef9", "bytes": 41092}
+          ]
+        }
+      ],
+      "tested": [
+        {
+          "model_part": "006-B4432-00",
+          "software": "29.52",
+          "parts": ["006-D9971-09", "006-D9971-08"]
+        },
+        {
+          "model_part": "006-B4260-00",
+          "software": "17.51",
+          "parts": ["006-D9971-09"]
+        }
+      ]
+    },
+    {
+      "id": "hebrew-noto-sans-hebrew-truetype",
+      "name": "NotoSansHebrew, Hebrew",
+      "kind": "truetype",
+      "host": "noto-hebrew-truetype",
+      "weight": 400,
+      "parts": [
+        {
+          "part": "006-D1053-98",
+          "version": "2.00",
+          "url": "https://download.garmin.com/gsup/006-D1053-98/2.00/full/rel/7517de37-c8bb-4459-b1f2-833f45078ed7/006-D1053-98.bin",
+          "sha256": "ae8033a986b3d28666a70fcdddb30d4b70a5595500e0cce544d907bc1059a478",
+          "earlier_georgian": [
+            {"build": "0.3.0-beta.1", "sha256": "a1ee9e8f0e20de9a86051c0101a7487e034e776dfea812aaa7c97b31a6933417", "bytes": 38720},
+            {"build": "0.3.0-beta.2", "sha256": "b09f855beb0cebe9416e17c9ef6f8e097c5072dae65a5f0217c6f5c72a9b90ca", "bytes": 38732}
+          ]
+        },
+        {
+          "part": "006-D1053-99",
+          "weight": 700,
+          "version": "2.00",
+          "url": "https://download.garmin.com/gsup/006-D1053-99/2.00/full/rel/a537aa3d-850f-44da-b68a-67e99eb2301a/006-D1053-99.bin",
+          "sha256": "fc5ef66c27f9963aae250bd5f27cf5a309fd48fb095318a5e999b1588219b6be",
+          "earlier_georgian": [
+            {"build": "0.3.0-beta.1", "sha256": "9d8af8a385e697957f0250c3113ce7d070ff85bc4e5813635d2505d4304c35ba", "bytes": 39144},
+            {"build": "0.3.0-beta.2", "sha256": "20036d8be908d33e7655aeda1deea3c4d521ddfa2a7f766cfa3fbc61b4e08b8a", "bytes": 39156}
+          ]
+        }
+      ],
+      "tested": [
+        {
+          "model_part": "006-B4432-00",
+          "software": "29.52",
+          "parts": ["006-D1053-98", "006-D1053-99"]
+        },
+        {
+          "model_part": "006-B4260-00",
+          "software": "17.51",
+          "parts": ["006-D1053-98"]
+        }
+      ]
+    },
+    {
+      "id": "hebrew-swiss-721-truetype",
+      "name": "Font, binary data, Hebrew",
+      "kind": "truetype",
+      "host": "swiss-721-hebrew-truetype",
+      "weight": 400,
+      "install": false,
+      "parts": [
+        {
+          "part": "006-D0952-08",
+          "version": "2.10",
+          "url": "https://download.garmin.com/gsup/006-D0952-08/2.10/full/rel/4e3e05fa-95a0-426d-aca0-ffadb17a40ec/006-D0952-08.bin",
+          "sha256": "6238a01710e8702ca00cb9e8ce1d49b2ec12af532a7d24962406244372432845",
+          "earlier_georgian": [
+            {"build": "0.3.0-beta.1", "sha256": "5b3ebd006d3dc55dde31399478c505ada844caf6f9c8870a0769d9350de79b4d", "bytes": 50696},
+            {"build": "0.3.0-beta.2", "sha256": "f40eb93bcf3fd8d79f675b242013c64a200a5edc93cdc74486121e8a96ec2077", "bytes": 50708}
+          ]
+        },
+        {
+          "part": "006-D0952-07",
+          "weight": 700,
+          "version": "2.10",
+          "url": "https://download.garmin.com/gsup/006-D0952-07/2.10/full/rel/91604a63-b5f3-443d-915e-20e21fcb8979/006-D0952-07.bin",
+          "sha256": "5cbae3207c7b5725980f8c1e8beadca35a68ac9956c2977d219ca35d133506a0",
+          "earlier_georgian": [
+            {"build": "0.3.0-beta.1", "sha256": "b431730787de63ef43fbe97046f4d154e555e415e54ed8e60f10dd885f8ea80a", "bytes": 50940},
+            {"build": "0.3.0-beta.2", "sha256": "88c585560200da5b690d1e7880492a230f1634451150ebaba62b9bc9564ca493", "bytes": 50956}
+          ]
+        }
+      ],
+      "tested": []
+    },
+    {
+      "id": "korean-nanum-gothic-medium-compressed",
+      "name": "APAC Font, Nanum Gothic Medium, KOR, Compressed",
+      "kind": "bitmap",
+      "host": "korean",
+      "weight": 500,
+      "parts": [
+        {
+          "part": "006-D8945-67",
+          "size_px": 17,
+          "version": "2.00",
+          "url": "https://download.garmin.com/gsup/006-D8945-67/2.00/full/rel/f111f1a4-13ae-471f-b848-63288be2c027/006-D8945-67.fnt",
+          "sha256": "168171062bc327abab6d457dcaacf2b80203a9120e5a991c93211897a099b3d7"
+        },
+        {
+          "part": "006-D8945-68",
+          "size_px": 22,
+          "version": "2.00",
+          "url": "https://download.garmin.com/gsup/006-D8945-68/2.00/full/rel/61100aaf-52bd-4913-ab14-7db7024ac429/006-D8945-68.fnt",
+          "sha256": "930ecd63027b002c0b36ea1a917e3826b4abae89e3ee625813d1daf72e163933"
+        }
+      ],
+      "tested": [
+        {
+          "model_part": "006-B4477-00",
+          "software": "5.10",
+          "parts": ["006-D8945-67", "006-D8945-68"]
+        }
+      ]
+    },
+    {
+      "id": "korean-nanum-gothic-medium",
+      "name": "APAC Font, Nanum Gothic Medium, KOR",
+      "kind": "bitmap",
+      "host": "korean",
+      "weight": 500,
+      "parts": [
+        {
+          "part": "006-D8945-22",
+          "size_px": 27,
+          "version": "2.10",
+          "url": "https://download.garmin.com/gsup/006-D8945-22/2.10/full/rel/59cd1225-0959-472c-9adb-e2bf80437511/006-D8945-22.fnt",
+          "sha256": "2497ba9fed3c6124291d204f0bcb7958804110497dfacc24c1a8301f0180b935"
+        }
+      ],
+      "tested": []
+    },
+    {
+      "id": "korean-nanum-gothic-bold",
+      "name": "APAC Font, Nanum Gothic Bold, KOR",
+      "kind": "bitmap",
+      "host": "korean",
+      "weight": 700,
+      "install": false,
+      "parts": [
+        {
+          "part": "006-D8945-07",
+          "size_px": 19,
+          "version": "2.20",
+          "url": "https://download.garmin.com/gsup/006-D8945-07/2.20/full/rel/403944a4-53e3-4b20-a98c-b66f06ccad37/006-D8945-07.fnt",
+          "sha256": "22b8f0c58dceafa3e04eaaecd29a0f1c4f4be762bb8bbcc73fa50a2d55ccb7d4"
+        }
+      ],
+      "tested": []
+    }
+  ],
+  "stock": [
+    {"part": "006-D8448-25", "name": "APAC Font, NotoSans Sc Medium 21px, CHN", "size_px": 21, "weight": 500, "host": "chinese", "version": "2.10",
+     "url": "https://download.garmin.com/gsup/006-D8448-25/2.10/full/rel/fb67d053-026d-492a-9509-433760c8c5ca/006-D8448-25.fnt",
+     "sha256": "7329fca4189b68af9fdaa125c1c5e79213ed68f1cf9c53f385ec1e2e0ece07e3"},
+    {"part": "006-D8448-26", "name": "APAC Font, NotoSans Sc Medium 24px, CHN", "size_px": 24, "weight": 500, "host": "chinese", "version": "2.10",
+     "url": "https://download.garmin.com/gsup/006-D8448-26/2.10/full/rel/13a66321-f3e5-420f-ab3d-5f7e66c8483c/006-D8448-26.fnt",
+     "sha256": "2d4d5af7da9108c3b416e17ea158a3bbc763411eb8edefd46b5f107d9fd26df0"},
+    {"part": "006-D8448-27", "name": "APAC Font, NotoSans Sc Medium 27px, CHN", "size_px": 27, "weight": 500, "host": "chinese", "version": "2.10",
+     "url": "https://download.garmin.com/gsup/006-D8448-27/2.10/full/rel/6fd97d47-fa9c-4faf-8ea2-6ca76c7ed867/006-D8448-27.fnt",
+     "sha256": "36eb0e25e456d3a575ee9f5775714edf3f3bc9e685468e67819862bc910e949e"},
+    {"part": "006-D8448-28", "name": "APAC Font, NotoSans Sc Medium 31px, CHN", "size_px": 31, "weight": 500, "host": "chinese", "version": "2.10",
+     "url": "https://download.garmin.com/gsup/006-D8448-28/2.10/full/rel/f3ec64a5-02ed-41df-bbe3-f5f5a103f32e/006-D8448-28.fnt",
+     "sha256": "8f33d4e0ba2daa07ddf00a25470f65e4da13ce3a7dd20a74dc24a6e08ef9b635"},
+    {"part": "006-D8448-70", "name": "APAC Font, NotoSans Sc Bold 17px, CHN, Compressed", "size_px": 17, "weight": 700, "host": "chinese", "version": "2.00",
+     "url": "https://download.garmin.com/gsup/006-D8448-70/2.00/full/rel/64edde45-dc9b-47ad-8c27-203e07d955ed/006-D8448-70.fnt",
+     "sha256": "e45b41206fa05832241972e017f21bc38a2eba665b8e8be0067d42bf0b9e4e3f"},
+    {"part": "006-D8448-71", "name": "APAC Font, NotoSans Sc Bold 22px, CHN, Compressed", "size_px": 22, "weight": 700, "host": "chinese", "version": "2.00",
+     "url": "https://download.garmin.com/gsup/006-D8448-71/2.00/full/rel/aef49905-846f-4c11-a2f9-e863202e42eb/006-D8448-71.fnt",
+     "sha256": "3a8d3dae77f70d9f6912a665bb36081922c316f1385a52c21e2776f699b67957"},
+    {"part": "006-D8944-20", "name": "APAC Font, Kosugi Medium 21px, JPN", "size_px": 21, "weight": 500, "host": "japanese", "version": "2.00",
+     "url": "https://download.garmin.com/gsup/006-D8944-20/2.00/full/rel/6a7c0d1b-aa10-481d-a4f6-d8addf3becb7/006-D8944-20.fnt",
+     "sha256": "fa63923bd4384ce8e88dbacf3e3ef0a28702241e6d08baddb82dd846ce03d73d"},
+    {"part": "006-D8944-21", "name": "APAC Font, Kosugi Medium 24px, JPN", "size_px": 24, "weight": 500, "host": "japanese", "version": "2.00",
+     "url": "https://download.garmin.com/gsup/006-D8944-21/2.00/full/rel/8e69302d-a2ba-4495-9f71-50b674487483/006-D8944-21.fnt",
+     "sha256": "9bd6ba83fe1a4eba3b57064534147aa6eda2c8fe61ba83d00db25f906721ccd9"},
+    {"part": "006-D8944-22", "name": "APAC Font, Kosugi Medium 27px, JPN", "size_px": 27, "weight": 500, "host": "japanese", "version": "2.00",
+     "url": "https://download.garmin.com/gsup/006-D8944-22/2.00/full/rel/ec8b2e5f-2511-4a08-913b-a0ef83fef161/006-D8944-22.fnt",
+     "sha256": "bb42eeb91a06cb68effc0c5e2ed5911e15876616008703d04a39d6a99d26f620"},
+    {"part": "006-D8944-23", "name": "APAC Font, Kosugi Medium 31px, JPN", "size_px": 31, "weight": 500, "host": "japanese", "version": "2.00",
+     "url": "https://download.garmin.com/gsup/006-D8944-23/2.00/full/rel/562c5eeb-9c3d-46a3-bf81-a25aedab3ea1/006-D8944-23.fnt",
+     "sha256": "b665936e9fb85ec23e59245dac1978033ccd42fa1dfff9d79b4835f6af95153c"},
+    {"part": "006-D8944-66", "name": "APAC Font, Kosugi Medium 17px, JPN, Compressed", "size_px": 17, "weight": 500, "host": "japanese", "version": "2.00",
+     "url": "https://download.garmin.com/gsup/006-D8944-66/2.00/full/rel/fd968331-78df-4d0c-b422-de7dcf6173cc/006-D8944-66.fnt",
+     "sha256": "67c4c480ec17dacc3f3de3b0368958f1c227eab437df13c4b5c8ff9b54a41732"},
+    {"part": "006-D8944-67", "name": "APAC Font, Kosugi Medium 22px, JPN, Compressed", "size_px": 22, "weight": 500, "host": "japanese", "version": "2.00",
+     "url": "https://download.garmin.com/gsup/006-D8944-67/2.00/full/rel/ad58e2fe-630b-4e0f-8346-c27feb79215b/006-D8944-67.fnt",
+     "sha256": "457f1facdca55b1c276fbaf1fa77d205a20d1e1607bbc0f543f6426dc34cd863"},
+    {"part": "006-D8945-20", "name": "APAC Font, Nanum Gothic Medium 21px, KOR", "size_px": 21, "weight": 500, "host": "korean", "version": "2.10",
+     "url": "https://download.garmin.com/gsup/006-D8945-20/2.10/full/rel/badaaea1-7282-4d86-bf8d-059147081f09/006-D8945-20.fnt",
+     "sha256": "75e518c1bdf06d379c445c9b1c3c87a70d579fd36133094b3bbf1e52896c0e81"},
+    {"part": "006-D8945-21", "name": "APAC Font, Nanum Gothic Medium 24px, KOR", "size_px": 24, "weight": 500, "host": "korean", "version": "2.10",
+     "url": "https://download.garmin.com/gsup/006-D8945-21/2.10/full/rel/091fb2a2-11d4-4716-8583-7bec010b0f19/006-D8945-21.fnt",
+     "sha256": "d94e315a88696af0c3cbd0e2a224b0ff83a16d802803356b3c3c0c5a5e9d636a"},
+    {"part": "006-D8945-23", "name": "APAC Font, Nanum Gothic Medium 31px, KOR", "size_px": 31, "weight": 500, "host": "korean", "version": "2.10",
+     "url": "https://download.garmin.com/gsup/006-D8945-23/2.10/full/rel/d1de9666-0d98-453a-9534-83de70820184/006-D8945-23.fnt",
+     "sha256": "9723687a7f0b1dacc142c8d863876320fe7488f855baf4ca0f9555eefff7ad06"},
+    {"part": "006-D8947-20", "name": "APAC Font, Pridi Medium 21px, THAI", "size_px": 21, "weight": 500, "host": "thai", "version": "2.00",
+     "url": "https://download.garmin.com/gsup/006-D8947-20/2.00/full/rel/362f0b7a-8d10-4055-93a7-9f18e16616ec/006-D8947-20.fnt",
+     "sha256": "b8812e7d2de13e2e4f3d95de2061195062cb8e0879e7af1929e29ddd4fe9447f"},
+    {"part": "006-D8947-21", "name": "APAC Font, Pridi Medium 24px, THAI", "size_px": 24, "weight": 500, "host": "thai", "version": "2.00",
+     "url": "https://download.garmin.com/gsup/006-D8947-21/2.00/full/rel/4d4b281c-7257-4129-afb6-66b3dac0b963/006-D8947-21.fnt",
+     "sha256": "13d7b15bc445ae420c640e9a811329587719ef93ba9ab10492dfda12c507bf71"},
+    {"part": "006-D8947-22", "name": "APAC Font, Pridi Medium 27px, THAI", "size_px": 27, "weight": 500, "host": "thai", "version": "2.00",
+     "url": "https://download.garmin.com/gsup/006-D8947-22/2.00/full/rel/fa20fe6e-7b86-44b9-96f5-8b7f7658785b/006-D8947-22.fnt",
+     "sha256": "bd4d51709b688feb1e4701d95e24803abdb51704c98f8eff3af59e96593f6948"},
+    {"part": "006-D8947-23", "name": "APAC Font, Pridi Medium 31px, THAI", "size_px": 31, "weight": 500, "host": "thai", "version": "2.00",
+     "url": "https://download.garmin.com/gsup/006-D8947-23/2.00/full/rel/fbf804a6-d8ec-4697-80fa-054f32568b29/006-D8947-23.fnt",
+     "sha256": "074edb933c43b92a1cc3f6cce08bcea2729502b8f192b2886dccf55880b47d51"}
+  ],
+  "watches": [
+    {"model": "Venu 2", "model_part": "006-B3703-00", "issues": []},
+    {"model": "tactix 7", "model_part": "006-B4135-00", "issues": []},
+    {"model": "Venu 2 Plus", "model_part": "006-B3851-00", "issues": [4]},
+    {"model": "fenix 7 Pro Solar, Pro Sapphire Solar", "model_part": "006-B4375-00", "issues": [11, 15]},
+    {"model": "Forerunner 165", "model_part": "006-B4432-00", "issues": [5, 18, 19, 22]},
+    {"model": "Forerunner 165 Music", "model_part": "006-B4433-00", "issues": [5, 7]},
+    {"model": "Venu 3", "model_part": "006-B4260-00", "issues": [5, 2, 69]},
+    {"model": "Venu 3S", "model_part": "006-B4261-00", "issues": [5, 9]},
+    {"model": "Forerunner 255", "model_part": "006-B3992-00", "issues": [13, 35, 37]},
+    {"model": "epix Pro (Gen 2) 51mm", "model_part": "006-B4314-00", "issues": [46]},
+    {"model": "Lily 2 Active", "model_part": "006-B4477-00", "issues": []},
+    {
+      "model": "fenix 6S Pro",
+      "model_part": "006-B3288-00",
+      "issues": [6, 20],
+      "unsupported": {"software": ["28.02"], "reason": "font_unused"}
+    },
+    {
+      "model": "fenix 6 Pro Solar",
+      "model_part": "006-B3290-00",
+      "issues": [6, 14],
+      "unsupported": {"software": ["28.02"], "reason": "font_unused"}
+    },
+    {
+      "model": "fenix 6X Pro",
+      "model_part": "006-B3291-00",
+      "issues": [6, 3, 24, 25],
+      "unsupported": {"software": ["28.02"], "reason": "font_unused"}
+    },
+    {
+      "model": "Forerunner 245",
+      "model_part": "006-B3076-00",
+      "issues": [16],
+      "unsupported": {"software": ["13.70"], "reason": "usb_drive_only"}
+    },
+    {
+      "model": "Forerunner 245 Music",
+      "model_part": "006-B3077-00",
+      "issues": [10],
+      "unsupported": {"software": ["13.70"], "reason": "emoji_fonts_only"}
+    },
+    {
+      "model": "fenix 5",
+      "model_part": "006-B2697-00",
+      "issues": [30, 29],
+      "unsupported": {"software": ["25.00"], "reason": "usb_drive_only"}
+    },
+    {
+      "model": "Instinct 2 Solar Tactical",
+      "model_part": "006-B3888-00",
+      "issues": [38],
+      "unsupported": {"software": ["17.22"], "reason": "usb_drive_only"}
+    },
+    {
+      "model": "Instinct 3 AMOLED 50mm",
+      "model_part": "006-B4587-00",
+      "issues": [57, 8, 33, 74],
+      "unsupported": {"software": ["15.19", "16.12"], "reason": "korean_font_unused"}
+    },
+    {
+      "model": "Instinct 3 AMOLED 45mm",
+      "model_part": "006-B4586-00",
+      "issues": [57, 55, 23],
+      "unsupported": {"software": ["16.12"], "reason": "korean_font_unused"}
+    },
+    {
+      "model": "D2 Mach 1",
+      "model_part": "006-B4079-00",
+      "issues": [],
+      "prediction": {
+        "family": "bitmap_armenian",
+        "confidence": "high",
+        "basis": "Same firmware family as the tested fenix 7 Pro and tactix 7, which list bitmap Armenian (006-D9035) and show Georgian; Garmin's 10.43 notes for the family add Armenian characters.",
+        "source": "firmware family of fenix 7 Pro Solar, Pro Sapphire Solar"
+      }
+    },
+    {
+      "model": "D2 Mach 2",
+      "model_part": "006-B4879-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/d2mach2.html"
+      }
+    },
+    {
+      "model": "D2 Mach 2 Pro",
+      "model_part": "006-B5056-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/d2mach2pro.html"
+      }
+    },
+    {
+      "model": "Enduro 3",
+      "model_part": "006-B4575-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/enduro3.html"
+      }
+    },
+    {
+      "model": "Enduro 4",
+      "model_part": "006-B5169-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/enduro4.html"
+      }
+    },
+    {
+      "model": "epix (Gen 2) / quatix 7 Sapphire",
+      "model_part": "006-B3943-00",
+      "issues": [],
+      "prediction": {
+        "family": "bitmap_armenian",
+        "confidence": "high",
+        "basis": "Same firmware family as the tested fenix 7 Pro and tactix 7, which list bitmap Armenian (006-D9035) and show Georgian; Garmin's 10.43 notes for the family add Armenian characters. The name is the Connect IQ device page's for 2 parts; which part is which isn't stated.",
+        "source": "firmware family of fenix 7 Pro Solar, Pro Sapphire Solar"
+      }
+    },
+    {
+      "model": "epix (Gen 2) / quatix 7 Sapphire",
+      "model_part": "006-B3944-00",
+      "issues": [],
+      "prediction": {
+        "family": "bitmap_armenian",
+        "confidence": "high",
+        "basis": "Same firmware family as the tested fenix 7 Pro and tactix 7, which list bitmap Armenian (006-D9035) and show Georgian; Garmin's 10.43 notes for the family add Armenian characters. The name is the Connect IQ device page's for 2 parts; which part is which isn't stated.",
+        "source": "firmware family of fenix 7 Pro Solar, Pro Sapphire Solar"
+      }
+    },
+    {
+      "model": "epix Pro (Gen 2) 42mm",
+      "model_part": "006-B4312-00",
+      "issues": [],
+      "prediction": {
+        "family": "bitmap_armenian",
+        "confidence": "high",
+        "basis": "Same firmware family as the tested fenix 7 Pro and tactix 7, which list bitmap Armenian (006-D9035) and show Georgian; Garmin's 10.43 notes for the family add Armenian characters.",
+        "source": "firmware family of fenix 7 Pro Solar, Pro Sapphire Solar"
+      }
+    },
+    {
+      "model": "epix Pro (Gen 2) 47mm / quatix 7 Pro",
+      "model_part": "006-B4313-00",
+      "issues": [],
+      "prediction": {
+        "family": "bitmap_armenian",
+        "confidence": "high",
+        "basis": "Same firmware family as the tested fenix 7 Pro and tactix 7, which list bitmap Armenian (006-D9035) and show Georgian; Garmin's 10.43 notes for the family add Armenian characters.",
+        "source": "firmware family of fenix 7 Pro Solar, Pro Sapphire Solar"
+      }
+    },
+    {
+      "model": "epix Pro (Gen 2) 51mm / D2 Mach 1 Pro / tactix 7 - AMOLED Edition",
+      "model_part": "006-B4542-00",
+      "issues": [],
+      "prediction": {
+        "family": "bitmap_armenian",
+        "confidence": "high",
+        "basis": "Same firmware family as the tested fenix 7 Pro and tactix 7, which list bitmap Armenian (006-D9035) and show Georgian; Garmin's 10.43 notes for the family add Armenian characters. The name is the Connect IQ device page's for 3 parts; which part is which isn't stated.",
+        "source": "firmware family of fenix 7 Pro Solar, Pro Sapphire Solar"
+      }
+    },
+    {
+      "model": "epix Pro (Gen 2) 51mm / D2 Mach 1 Pro / tactix 7 - AMOLED Edition",
+      "model_part": "006-B4556-00",
+      "issues": [],
+      "prediction": {
+        "family": "bitmap_armenian",
+        "confidence": "high",
+        "basis": "Same firmware family as the tested fenix 7 Pro and tactix 7, which list bitmap Armenian (006-D9035) and show Georgian; Garmin's 10.43 notes for the family add Armenian characters. The name is the Connect IQ device page's for 3 parts; which part is which isn't stated.",
+        "source": "firmware family of fenix 7 Pro Solar, Pro Sapphire Solar"
+      }
+    },
+    {
+      "model": "fenix 7 / quatix 7",
+      "model_part": "006-B3906-00",
+      "issues": [],
+      "prediction": {
+        "family": "bitmap_armenian",
+        "confidence": "high",
+        "basis": "Same firmware family as the tested fenix 7 Pro and tactix 7, which list bitmap Armenian (006-D9035) and show Georgian; Garmin's 10.43 notes for the family add Armenian characters. The name is the Connect IQ device page's for 2 parts; which part is which isn't stated.",
+        "source": "firmware family of fenix 7 Pro Solar, Pro Sapphire Solar"
+      }
+    },
+    {
+      "model": "fenix 7 / quatix 7",
+      "model_part": "006-B3909-00",
+      "issues": [],
+      "prediction": {
+        "family": "bitmap_armenian",
+        "confidence": "high",
+        "basis": "Same firmware family as the tested fenix 7 Pro and tactix 7, which list bitmap Armenian (006-D9035) and show Georgian; Garmin's 10.43 notes for the family add Armenian characters. The name is the Connect IQ device page's for 2 parts; which part is which isn't stated.",
+        "source": "firmware family of fenix 7 Pro Solar, Pro Sapphire Solar"
+      }
+    },
+    {
+      "model": "fenix 7 Pro - Solar Edition (no Wi-Fi)",
+      "model_part": "006-B4595-00",
+      "issues": [],
+      "prediction": {
+        "family": "bitmap_armenian",
+        "confidence": "high",
+        "basis": "Same firmware family as the tested fenix 7 Pro and tactix 7, which list bitmap Armenian (006-D9035) and show Georgian; Garmin's 10.43 notes for the family add Armenian characters.",
+        "source": "firmware family of fenix 7 Pro Solar, Pro Sapphire Solar"
+      }
+    },
+    {
+      "model": "fenix 7S",
+      "model_part": "006-B3905-00",
+      "issues": [],
+      "prediction": {
+        "family": "bitmap_armenian",
+        "confidence": "high",
+        "basis": "Same firmware family as the tested fenix 7 Pro and tactix 7, which list bitmap Armenian (006-D9035) and show Georgian; Garmin's 10.43 notes for the family add Armenian characters. The name is the Connect IQ device page's for 2 parts; which part is which isn't stated.",
+        "source": "firmware family of fenix 7 Pro Solar, Pro Sapphire Solar"
+      }
+    },
+    {
+      "model": "fenix 7S",
+      "model_part": "006-B3908-00",
+      "issues": [],
+      "prediction": {
+        "family": "bitmap_armenian",
+        "confidence": "high",
+        "basis": "Same firmware family as the tested fenix 7 Pro and tactix 7, which list bitmap Armenian (006-D9035) and show Georgian; Garmin's 10.43 notes for the family add Armenian characters. The name is the Connect IQ device page's for 2 parts; which part is which isn't stated.",
+        "source": "firmware family of fenix 7 Pro Solar, Pro Sapphire Solar"
+      }
+    },
+    {
+      "model": "fenix 7S Pro",
+      "model_part": "006-B4374-00",
+      "issues": [],
+      "prediction": {
+        "family": "bitmap_armenian",
+        "confidence": "high",
+        "basis": "Same firmware family as the tested fenix 7 Pro and tactix 7, which list bitmap Armenian (006-D9035) and show Georgian; Garmin's 10.43 notes for the family add Armenian characters.",
+        "source": "firmware family of fenix 7 Pro Solar, Pro Sapphire Solar"
+      }
+    },
+    {
+      "model": "fenix 7X / tactix 7 / quatix 7X Solar / Enduro 2",
+      "model_part": "006-B3907-00",
+      "issues": [],
+      "prediction": {
+        "family": "bitmap_armenian",
+        "confidence": "high",
+        "basis": "Same firmware family as the tested fenix 7 Pro and tactix 7, which list bitmap Armenian (006-D9035) and show Georgian; Garmin's 10.43 notes for the family add Armenian characters. The name is the Connect IQ device page's for 4 parts; which part is which isn't stated.",
+        "source": "firmware family of fenix 7 Pro Solar, Pro Sapphire Solar"
+      }
+    },
+    {
+      "model": "fenix 7X / tactix 7 / quatix 7X Solar / Enduro 2",
+      "model_part": "006-B3910-00",
+      "issues": [],
+      "prediction": {
+        "family": "bitmap_armenian",
+        "confidence": "high",
+        "basis": "Same firmware family as the tested fenix 7 Pro and tactix 7, which list bitmap Armenian (006-D9035) and show Georgian; Garmin's 10.43 notes for the family add Armenian characters. The name is the Connect IQ device page's for 4 parts; which part is which isn't stated.",
+        "source": "firmware family of fenix 7 Pro Solar, Pro Sapphire Solar"
+      }
+    },
+    {
+      "model": "fenix 7X / tactix 7 / quatix 7X Solar / Enduro 2",
+      "model_part": "006-B4341-00",
+      "issues": [],
+      "prediction": {
+        "family": "bitmap_armenian",
+        "confidence": "high",
+        "basis": "Same firmware family as the tested fenix 7 Pro and tactix 7, which list bitmap Armenian (006-D9035) and show Georgian; Garmin's 10.43 notes for the family add Armenian characters. The name is the Connect IQ device page's for 4 parts; which part is which isn't stated.",
+        "source": "firmware family of fenix 7 Pro Solar, Pro Sapphire Solar"
+      }
+    },
+    {
+      "model": "fenix 7X Pro",
+      "model_part": "006-B4376-00",
+      "issues": [],
+      "prediction": {
+        "family": "bitmap_armenian",
+        "confidence": "high",
+        "basis": "Same firmware family as the tested fenix 7 Pro and tactix 7, which list bitmap Armenian (006-D9035) and show Georgian; Garmin's 10.43 notes for the family add Armenian characters.",
+        "source": "firmware family of fenix 7 Pro Solar, Pro Sapphire Solar"
+      }
+    },
+    {
+      "model": "fenix 7X Pro - Solar Edition (no Wi-Fi)",
+      "model_part": "006-B4596-00",
+      "issues": [],
+      "prediction": {
+        "family": "bitmap_armenian",
+        "confidence": "high",
+        "basis": "Same firmware family as the tested fenix 7 Pro and tactix 7, which list bitmap Armenian (006-D9035) and show Georgian; Garmin's 10.43 notes for the family add Armenian characters.",
+        "source": "firmware family of fenix 7 Pro Solar, Pro Sapphire Solar"
+      }
+    },
+    {
+      "model": "fenix 8 43mm",
+      "model_part": "006-B4534-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/fenix843mm.html"
+      }
+    },
+    {
+      "model": "fenix 8 47mm / 51mm / tactix 8 47mm / 51mm / quatix 8 47mm / 51mm",
+      "model_part": "006-B4536-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165. The name is the Connect IQ device page's for 2 parts; which part is which isn't stated.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/fenix847mm.html"
+      }
+    },
+    {
+      "model": "fenix 8 47mm / 51mm / tactix 8 47mm / 51mm / quatix 8 47mm / 51mm",
+      "model_part": "006-B4775-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165. The name is the Connect IQ device page's for 2 parts; which part is which isn't stated.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/fenix847mm.html"
+      }
+    },
+    {
+      "model": "fenix 8 Pro 47mm / 51mm / MicroLED / quatix 8 Pro 47mm / 51mm",
+      "model_part": "006-B4631-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/fenix8pro47mm.html"
+      }
+    },
+    {
+      "model": "fenix 8 Solar 47mm",
+      "model_part": "006-B4532-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/fenix8solar47mm.html"
+      }
+    },
+    {
+      "model": "fenix 8 Solar 51mm / tactix 8 Solar 51mm",
+      "model_part": "006-B4533-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165. The name is the Connect IQ device page's for 2 parts; which part is which isn't stated.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/fenix8solar51mm.html"
+      }
+    },
+    {
+      "model": "fenix 8 Solar 51mm / tactix 8 Solar 51mm",
+      "model_part": "006-B4776-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165. The name is the Connect IQ device page's for 2 parts; which part is which isn't stated.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/fenix8solar51mm.html"
+      }
+    },
+    {
+      "model": "fenix 9 43mm",
+      "model_part": "006-B5133-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/fenix943mm.html"
+      }
+    },
+    {
+      "model": "fenix 9 47mm / 51mm",
+      "model_part": "006-B5134-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/fenix947mm.html"
+      }
+    },
+    {
+      "model": "fenix 9 Pro 43mm",
+      "model_part": "006-B4952-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/fenix9pro43mm.html"
+      }
+    },
+    {
+      "model": "fenix 9 Pro 47mm",
+      "model_part": "006-B4953-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/fenix9pro47mm.html"
+      }
+    },
+    {
+      "model": "fenix 9 Pro 51mm",
+      "model_part": "006-B4954-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/fenix9pro51mm.html"
+      }
+    },
+    {
+      "model": "fenix 9 Pro Solar 47mm",
+      "model_part": "006-B4955-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/fenix9prosolar47mm.html"
+      }
+    },
+    {
+      "model": "fenix 9 Pro Solar 51mm",
+      "model_part": "006-B4956-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/fenix9prosolar51mm.html"
+      }
+    },
+    {
+      "model": "fenix E",
+      "model_part": "006-B4666-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/fenixe.html"
+      }
+    },
+    {
+      "model": "Forerunner 170",
+      "model_part": "006-B4815-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/fr170.html"
+      }
+    },
+    {
+      "model": "Forerunner 170 Music",
+      "model_part": "006-B4814-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/fr170m.html"
+      }
+    },
+    {
+      "model": "Forerunner 265",
+      "model_part": "006-B4257-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/fr265.html"
+      }
+    },
+    {
+      "model": "Forerunner 265s",
+      "model_part": "006-B4258-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/fr265s.html"
+      }
+    },
+    {
+      "model": "Forerunner 570 42mm",
+      "model_part": "006-B4574-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/fr57042mm.html"
+      }
+    },
+    {
+      "model": "Forerunner 570 47mm",
+      "model_part": "006-B4570-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/fr57047mm.html"
+      }
+    },
+    {
+      "model": "Forerunner 70",
+      "model_part": "006-B4916-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165. The name is the Connect IQ device page's for 2 parts; which part is which isn't stated.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/fr70.html"
+      }
+    },
+    {
+      "model": "Forerunner 70",
+      "model_part": "006-B5214-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165. The name is the Connect IQ device page's for 2 parts; which part is which isn't stated.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/fr70.html"
+      }
+    },
+    {
+      "model": "Forerunner 955 / Solar",
+      "model_part": "006-B4024-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/fr955.html"
+      }
+    },
+    {
+      "model": "Forerunner 965",
+      "model_part": "006-B4315-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/fr965.html"
+      }
+    },
+    {
+      "model": "Forerunner 970",
+      "model_part": "006-B4565-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/fr970.html"
+      }
+    },
+    {
+      "model": "MARQ (Gen 2) Athlete / Adventurer / Captain / Golfer / Carbon Edition / Commander - Carbon Edition",
+      "model_part": "006-B4105-00",
+      "issues": [],
+      "prediction": {
+        "family": "bitmap_armenian",
+        "confidence": "high",
+        "basis": "Same firmware family as the tested fenix 7 Pro and tactix 7, which list bitmap Armenian (006-D9035) and show Georgian; Garmin's 10.43 notes for the family add Armenian characters. The name is the Connect IQ device page's for 2 parts; which part is which isn't stated.",
+        "source": "firmware family of fenix 7 Pro Solar, Pro Sapphire Solar"
+      }
+    },
+    {
+      "model": "MARQ (Gen 2) Athlete / Adventurer / Captain / Golfer / Carbon Edition / Commander - Carbon Edition",
+      "model_part": "006-B4472-00",
+      "issues": [],
+      "prediction": {
+        "family": "bitmap_armenian",
+        "confidence": "high",
+        "basis": "Same firmware family as the tested fenix 7 Pro and tactix 7, which list bitmap Armenian (006-D9035) and show Georgian; Garmin's 10.43 notes for the family add Armenian characters. The name is the Connect IQ device page's for 2 parts; which part is which isn't stated.",
+        "source": "firmware family of fenix 7 Pro Solar, Pro Sapphire Solar"
+      }
+    },
+    {
+      "model": "MARQ (Gen 2) Aviator",
+      "model_part": "006-B4124-00",
+      "issues": [],
+      "prediction": {
+        "family": "bitmap_armenian",
+        "confidence": "high",
+        "basis": "Same firmware family as the tested fenix 7 Pro and tactix 7, which list bitmap Armenian (006-D9035) and show Georgian; Garmin's 10.43 notes for the family add Armenian characters.",
+        "source": "firmware family of fenix 7 Pro Solar, Pro Sapphire Solar"
+      }
+    },
+    {
+      "model": "MARQ (Gen 3) Athlete / Adventurer / Aviator / Commander / Golfer / Diver",
+      "model_part": "006-B5000-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/marq3.html"
+      }
+    },
+    {
+      "model": "Venu",
+      "model_part": "006-B3226-00",
+      "issues": [12],
+      "prediction": {
+        "family": "bitmap_korean",
+        "confidence": "high",
+        "basis": "Its report (7.80) declares Garmin's Korean bitmap fonts 006-D8945-13, -21 and -22 at 0.01, below any release Garmin's catalog serves (read as never downloaded), and no Armenian font; on the maintainer's Venu 2 (19.05), Georgian added to the same Korean 27 px font, 006-D8945-22, rendered natively in notifications. Install writes only -22, at 2.10, the version Garmin's catalog serves (what Garmin Express would install); restore puts that original back. The report (0.2.2) has no hidden listing, so an import there is checked by content at install.",
+        "source": "https://github.com/lubaretsi/georgian-for-garmin/issues/12"
+      }
+    },
+    {
+      "model": "Venu 4 41mm",
+      "model_part": "006-B4644-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/venu441mm.html"
+      }
+    },
+    {
+      "model": "Venu 4 45mm / D2 Air X15",
+      "model_part": "006-B4643-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165. The name is the Connect IQ device page's for 2 parts; which part is which isn't stated.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/venu445mm.html"
+      }
+    },
+    {
+      "model": "Venu 4 45mm / D2 Air X15",
+      "model_part": "006-B4944-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165. The name is the Connect IQ device page's for 2 parts; which part is which isn't stated.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/venu445mm.html"
+      }
+    },
+    {
+      "model": "Venu X1",
+      "model_part": "006-B4603-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/venux1.html"
+      }
+    },
+    {
+      "model": "vivoactive 6",
+      "model_part": "006-B4625-00",
+      "issues": [],
+      "prediction": {
+        "family": "noto_truetype",
+        "confidence": "high",
+        "basis": "Connect IQ lists Noto Sans Armenian 006-D9971-08/-09, the fonts Georgian works through on the tested Forerunner 165.",
+        "source": "https://developer.garmin.com/connect-iq/articles/device-reference/vivoactive6.html"
+      }
+    }
+  ],
+  "reasons": [
+    {
+      "id": "font_unused",
+      "en": "The watch has the font file but doesn't use it for Georgian letters: they still show as question marks.",
+      "ka": "საათს შრიფტის ფაილი აქვს, მაგრამ ქართული ასოებისთვის არ იყენებს: მათ ადგილას ისევ კითხვის ნიშნები ჩანს."
+    },
+    {
+      "id": "usb_drive_only",
+      "en": "The app found no font on this watch it can add Georgian to: it connects only as a USB drive.",
+      "ka": "პროგრამამ ამ საათზე ვერ იპოვა შრიფტი, რომელსაც ქართულს დაამატებდა: საათი კომპიუტერს მხოლოდ USB დისკად უერთდება."
+    },
+    {
+      "id": "emoji_fonts_only",
+      "en": "Its only optional fonts are emoji fonts, which have no letters to add Georgian to.",
+      "ka": "მისი დამატებითი შრიფტები მხოლოდ ემოჯის შრიფტებია: ასოები არ აქვთ, რომ ქართული დავამატოთ."
+    },
+    {
+      "id": "korean_font_unused",
+      "en": "Georgian added to its Korean 19 px font didn't show in notifications.",
+      "ka": "საათის კორეულ 19 px შრიფტს ქართული დავამატეთ, მაგრამ შეტყობინებებში მაინც არ გამოჩნდა."
+    }
+  ]
+}
