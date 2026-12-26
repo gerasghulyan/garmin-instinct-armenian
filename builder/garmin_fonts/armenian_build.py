@@ -7,8 +7,8 @@
 size and MD5) and records each part's version and catalog name in STOCK/catalog.json.
 
 `build` writes one pack per font family, all with the same host so the installer writes every
-family at once. `--probe` draws MARKER as the family's digit, so a test notification shows
-which font the watch looked Armenian up in. `--families` limits the build to those families.
+family at once. `--probe` draws MARKER as the family's digit and the part's pixel size
+("4-18"), so a test notification shows which font the watch looked Armenian up in. `--families` limits the build to those families.
 """
 
 import argparse
@@ -140,7 +140,7 @@ def build(stock, noto, license_file, out, probe=False, families=None, earlier=No
                 outlines[WEIGHT] = armenian.Outlines(noto, WEIGHT)
             size = armenian.choose_size(data, outlines[WEIGHT], nominal, target=X_HEIGHT)
             built = armenian.with_armenian(data, outlines[WEIGHT], size,
-                                           marker=family.marker if probe else None)
+                                           marker=f"{family.marker}-{nominal}" if probe else None)
             entry = {"part": part, "pack": f"armenian-in-{family.name}",
                      "version": details[part]["version"], "size_px": nominal,
                      "armenian_size_px": size, "earlier_georgian": previous.get(part, [])}

@@ -31,7 +31,7 @@ INK_THRESHOLD = 96
 # Blank columns kept on each side of an Armenian glyph: Garmin's Latin tiles average under two
 # in all, while Noto's own side bearings left Armenian spread out on the watch.
 SIDE_GAP = 1
-# The glyph that test builds draw as their family's marker digit.
+# The glyph that test builds draw as their family's marker digit and part size.
 MARKER = "Ֆ"
 
 
@@ -214,8 +214,9 @@ def choose_size(data, outlines, nominal, target=None):
 
 def with_armenian(data, outlines, size, marker=None):
     """`data` with every ARMENIAN glyph drawn from `outlines` at `size` pixels. Existing glyphs
-    are kept; a font that already maps Armenian is rejected. With `marker` (a digit), MARKER is
-    drawn as that digit instead, so a test build shows which font the watch used."""
+    are kept; a font that already maps Armenian is rejected. With `marker` (short text such as
+    "4-18"), MARKER is drawn as that text instead, so a test build shows which font the watch
+    used."""
     header, footer, cmap = decode(data)
     present = [cp for cp in ARMENIAN if cp in cmap]
     if present:

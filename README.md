@@ -69,10 +69,10 @@ All commands: `./armenian-for-garmin.sh` (no arguments) lists them.
   Google Fonts commit and SHA-256 in the script) to all 21, keeping every original glyph, and
   copy them as `<part>.tmp` to `GARMIN/ExtData`, the way Garmin's updater delivers fonts. The
   watch imports them at the next restart.
-- A test build (`build-probe`) drew `Ֆ` as a different digit per family to find which font the
-  watch uses; it showed Armenian, but the digit seen turned out to be part of the message, so
-  the family is still unknown. The full build therefore covers all six families, all sized
-  the same way.
+- A test build (`build-probe`) draws `Ֆ` as the font's family digit and pixel size (`4-18`:
+  Vietnamese, 18 px), to find which font the watch looks Armenian up in. A first version drew
+  only the family digit, and the digit seen turned out to be part of the message, so the full
+  build covers all six families.
 
 ## What we changed in the builder (`builder/garmin_fonts/`)
 

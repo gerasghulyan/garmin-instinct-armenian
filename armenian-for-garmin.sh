@@ -3,7 +3,7 @@
 #
 #   ./armenian-for-garmin.sh refresh       after a Garmin update: backup, build-full, install
 #   ./armenian-for-garmin.sh backup        copy the watch's own fonts to work/watch-stock
-#   ./armenian-for-garmin.sh build-probe   test fonts: Ֆ shows the font family's digit
+#   ./armenian-for-garmin.sh build-probe   test fonts: Ֆ shows the font's family and size (4-18)
 #   ./armenian-for-garmin.sh build-full    Armenian in every font family the watch lists
 #   ./armenian-for-garmin.sh inspect       what the watch lists and has staged (read-only)
 #   ./armenian-for-garmin.sh install       copy the last built fonts to the watch

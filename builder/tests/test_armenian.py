@@ -149,15 +149,16 @@ def test_descenders_are_squashed_into_the_rows_below_the_baseline():
 
 
 @needs_noto
-def test_probe_marker_draws_the_family_digit():
+def test_probe_marker_draws_the_family_digit_and_size():
     data = font()
     outlines = armenian.Outlines(NOTO, 500)
     size = armenian.choose_size(data, outlines, 13)
-    marked = decode(armenian.with_armenian(data, outlines, size, marker="3"))[2]
+    marked = decode(armenian.with_armenian(data, outlines, size, marker="3-13"))[2]
     plain = decode(armenian.with_armenian(data, outlines, size))[2]
     header = decode(data)[0]
-    digit = armenian.draw(outlines.font(size), "3", header.height, header.baseline)
-    assert marked[ord(armenian.MARKER)] == armenian.pack(digit[1], digit[0], header.height, 1)
+    width, inside, _ = armenian.draw(outlines.font(size), "3-13", header.height, header.baseline)
+    width, inside = armenian.tighten(width, inside, header.height)
+    assert marked[ord(armenian.MARKER)] == armenian.pack(inside, width, header.height, 1)
     assert marked[ord(armenian.MARKER)] != plain[ord(armenian.MARKER)]
 
 
