@@ -118,6 +118,28 @@ def test_choose_size_matches_the_host_x_height():
     assert abs(sorted(heights)[len(heights) // 2] - 7) <= 1
 
 
+def test_tighten_keeps_one_blank_column_on_each_side():
+    # 6 wide, 2 tall: ink in columns 2-3 only.
+    inside = bytes([0, 0, 1, 0, 0, 0,
+                    0, 0, 0, 1, 0, 0])
+    assert armenian.tighten(6, inside, 2) == (4, bytes([0, 1, 0, 0,
+                                                        0, 0, 1, 0]))
+    assert armenian.tighten(3, bytes(6), 2) == (3, bytes(6))
+
+
+@needs_noto
+def test_built_glyphs_carry_no_side_bearings():
+    data = font()
+    outlines = armenian.Outlines(NOTO, 800)
+    header, _, cmap = decode(armenian.with_armenian(data, outlines, 15))
+    for cp in armenian.ARMENIAN:
+        width, bitmap = cmap[cp]
+        stride = (width + 7) // 8
+        columns = [x for x in range(width)
+                   if any(bitmap[y * stride + x // 8] >> (x % 8) & 1 for y in range(header.height))]
+        assert columns[0] == armenian.SIDE_GAP and columns[-1] == width - 1 - armenian.SIDE_GAP
+
+
 @needs_noto
 def test_descenders_are_squashed_into_the_rows_below_the_baseline():
     outlines = armenian.Outlines(NOTO, 500)
@@ -248,16 +270,17 @@ def test_describe_records_version_name_and_checksum(tmp_path):
 
 
 @needs_noto
-def test_every_family_is_sized_like_the_reference_latin(tmp_path):
+def test_every_part_gets_the_same_armenian_size(tmp_path):
     write_stock(tmp_path / "stock", {
         "006-D8946-31": "APAC Font, Roboto Condensed Medium 13px, VIET",
+        "006-D8946-32": "APAC Font, Roboto Condensed Medium 16px, VIET",
+        "006-D8945-44": "APAC Font, Nanum Gothic Bold 18px, KOR",
         "006-D8947-42": "APAC Font, Pridi Medium 13px, THAI",
     })
     license_file = tmp_path / "OFL.txt"
     license_file.write_text("license")
     manifest = armenian_build.build(tmp_path / "stock", NOTO, license_file, tmp_path / "assets")
-    sizes = {f["part"]: f["armenian_size_px"] for f in manifest["fonts"]}
-    assert sizes["006-D8946-31"] == sizes["006-D8947-42"]
+    assert len({f["armenian_size_px"] for f in manifest["fonts"]}) == 1
     assert {p["weight"] for p in manifest["packs"]} == {armenian_build.WEIGHT}
 
 

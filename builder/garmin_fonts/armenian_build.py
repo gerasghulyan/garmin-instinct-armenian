@@ -18,18 +18,19 @@ import sys
 from pathlib import Path
 
 from . import armenian, catalog
-from .codec import bits_per_pixel, decode
+from .codec import decode
 
 HOST = "armenian"
-# Noto Sans Armenian's weight for every size: Garmin's 1-bit Roboto reads as bold, and lighter
-# Armenian strokes break up on the watch.
-WEIGHT = 700
-# The family whose Latin letters (Garmin's Roboto Condensed) Armenian is sized to everywhere, so
-# it looks the same whichever font the watch looks Armenian up in.
-REFERENCE_FAMILY = "vietnamese"
-# Pixels below the reference x-height: Armenian letters are wider and rounder than Latin ones,
-# so at the same x-height they read bigger.
-X_HEIGHT_OFFSET = 1
+# Noto Sans Armenian's weight for every size: 3 px strokes at X_HEIGHT, as thick as the watch's
+# own notification Latin. At 700 the strokes were 2 px and read thin and dotted next to it.
+WEIGHT = 800
+# The x-height Armenian is drawn at in every part, so it looks the same whichever font and size
+# the watch looks Armenian up in. Chosen on the watch against its own notification Latin
+# (software 16.12): Armenian capitals there match the Latin digits, and its small letters are
+# nearly as tall as its capitals, so at 10 px whole lines read bigger and denser than Latin
+# ones. The ExtData fonts' Latin is not what the watch shows for English, and sizing to it made
+# Armenian jump in size when 16.12 changed which part it draws from.
+X_HEIGHT = 9
 
 
 def fetch(out, parts=armenian.INSTINCT_3_SOLAR_PARTS):
@@ -96,19 +97,6 @@ def merge_backup(fresh, previous, installed_manifest):
     return updated
 
 
-def reference_x_heights(stock, details):
-    """{nominal px: x-height for Armenian}: the Latin x-height of the REFERENCE_FAMILY parts in
-    `stock`, less X_HEIGHT_OFFSET."""
-    heights = {}
-    for part, info in details.items():
-        if armenian.family_of(part).name == REFERENCE_FAMILY:
-            header, _, cmap = decode((stock / f"{part}.fnt").read_bytes())
-            nominal, _ = armenian.nominal_size(info["name"])
-            heights[nominal] = armenian.host_x_height(cmap, header.height, bits_per_pixel(header),
-                                                      nominal) - X_HEIGHT_OFFSET
-    return heights
-
-
 def earlier_builds(manifest_path):
     """{part: earlier_georgian entries} for the fonts of an earlier build's manifest, so the
     installer recognizes them on the watch and may replace them."""
@@ -128,7 +116,6 @@ def build(stock, noto, license_file, out, probe=False, families=None, earlier=No
     """Write the asset directory `out` (which must not exist) and return its manifest.
     `earlier` is the manifest.json of a build already installed on the watch."""
     details = json.loads((stock / "catalog.json").read_text())
-    references = reference_x_heights(stock, details)
     previous = earlier_builds(earlier)
     wanted = [f for f in armenian.FAMILIES if families is None or f.name in families]
     unknown = set(families or ()) - {f.name for f in armenian.FAMILIES}
@@ -151,7 +138,7 @@ def build(stock, noto, license_file, out, probe=False, families=None, earlier=No
             nominal, _ = armenian.nominal_size(details[part]["name"])
             if WEIGHT not in outlines:
                 outlines[WEIGHT] = armenian.Outlines(noto, WEIGHT)
-            size = armenian.choose_size(data, outlines[WEIGHT], nominal, target=references.get(nominal))
+            size = armenian.choose_size(data, outlines[WEIGHT], nominal, target=X_HEIGHT)
             built = armenian.with_armenian(data, outlines[WEIGHT], size,
                                            marker=family.marker if probe else None)
             entry = {"part": part, "pack": f"armenian-in-{family.name}",

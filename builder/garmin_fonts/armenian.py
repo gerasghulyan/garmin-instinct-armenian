@@ -28,6 +28,9 @@ MAX_CLIPPED_PIXELS = 2
 # Antialiased coverage (0-255) from which a pixel counts as ink. Below half thickens the
 # strokes, which keeps thin Noto strokes whole on 1-bit screens.
 INK_THRESHOLD = 96
+# Blank columns kept on each side of an Armenian glyph: Garmin's Latin tiles average under two
+# in all, while Noto's own side bearings left Armenian spread out on the watch.
+SIDE_GAP = 1
 # The glyph that test builds draw as their family's marker digit.
 MARKER = "Ֆ"
 
@@ -135,6 +138,18 @@ def draw(font, char, height, baseline, threshold=INK_THRESHOLD):
     return width, inside, outside
 
 
+def tighten(width, inside, height, gap=SIDE_GAP):
+    """A drawn glyph (`draw`'s width and inside) cut to its inked columns plus `gap` blank
+    columns on each side. Garmin's tiles carry no side bearings: a tile's width is its advance."""
+    inked = [x for x in range(width) if any(inside[y * width + x] for y in range(height))]
+    if not inked:
+        return width, inside
+    left, right = inked[0], inked[-1] + 1
+    blank = bytes(gap)
+    rows = (blank + inside[y * width + left:y * width + right] + blank for y in range(height))
+    return right - left + 2 * gap, b"".join(rows)
+
+
 def ink_rows(levels, width, height):
     """How many rows of a glyph (one level byte per pixel) have ink."""
     return sum(1 for y in range(height) if any(levels[y * width:(y + 1) * width]))
@@ -211,6 +226,7 @@ def with_armenian(data, outlines, size, marker=None):
     for cp in ARMENIAN:
         char = marker if marker is not None and chr(cp) == MARKER else chr(cp)
         width, inside, lost = draw(font, char, height, baseline)
+        width, inside = tighten(width, inside, height)
         if width > 255 or lost > MAX_CLIPPED_PIXELS:
             raise ValueError(f"Armenian glyph U+{cp:04X} does not fit the template")
         if not any(inside):

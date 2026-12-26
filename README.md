@@ -12,8 +12,8 @@ The letters next to Garmin's own Latin, enlarged 4×:
 
 ![Armenian drawn in the watch's 13 px and 16 px fonts next to Garmin's own Latin letters, enlarged 4×](docs/armenian-preview.png)
 
-Tested on an Instinct 3 Solar 45mm (`006-B4585-00`, software 15.19) from macOS. Nothing here
-modifies firmware, and Garmin's original fonts can be restored with one command.
+Tested on an Instinct 3 Solar 45mm (`006-B4585-00`, software 15.19 and 16.12) from macOS.
+Nothing here modifies firmware, and Garmin's original fonts can be restored with one command.
 
 > **Unofficial.** Not affiliated with or endorsed by Garmin. You change font files on your own
 > watch at your own risk; keep the backups the tool makes.
@@ -80,12 +80,16 @@ All commands: `./armenian-for-garmin.sh` (no arguments) lists them.
   use 2-bit `0x0403`/`0x0603`): one pixel per bit, least significant first, rows
   padded to whole bytes. Newer Vietnamese releases pad the glyph data to 4 bytes
   (`trailing_padding`). Every font round-trips byte for byte.
-- `armenian.py`: draws Noto Sans Armenian **Bold (wght 700)**, antialiased then thresholded at
-  coverage 96/255 (thin strokes stay whole on the 1-bit screen); descenders squashed into the
-  2-3 rows CJK fonts leave below the baseline.
-- `armenian_build.py`: size = the Latin x-height of Garmin's Roboto Condensed (the Vietnamese
-  font) at the same nominal size, **minus 1 px** (`X_HEIGHT_OFFSET`, chosen on the watch:
-  matching exactly looked too big). Commands `fetch`, `describe`, `merge-backup`, `build`.
+- `armenian.py`: draws Noto Sans Armenian, antialiased then thresholded at coverage 96/255
+  (thin strokes stay whole on the 1-bit screen); descenders squashed into the 2-3 rows CJK
+  fonts leave below the baseline. Each glyph is trimmed to its ink plus 1 blank column a side
+  (`SIDE_GAP`): Garmin's tiles have no side bearings, so Noto's own spread Armenian out.
+- `armenian_build.py`: **wght 800** (3 px strokes, as thick as the watch's own notification
+  Latin; 700 gave 2 px and read thin) at **x-height 9 px** (`X_HEIGHT`, Noto size 17) in every
+  font and size, chosen on the watch against its own notification Latin (software 16.12; 10 px
+  read large and crowded). Sizing to the ExtData fonts' Latin made Armenian change size when
+  16.12 started drawing notifications from a different part. Commands `fetch`, `describe`,
+  `merge-backup`, `build`.
 
 ## Files
 
